@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"24 records parsed, 3 assets grouped, false positives prioritized P1/P2",24 records parsed; grouped into 3 assets; 2 legitimate access_denied (deny); 2 false positives prioritized (P1/P2),PASS,working-output.csv — prioritized remediation table
+T02,Missing or empty input,"0 records, graceful handling, no crash",0 records parsed; no assets grouped; no crash; empty output produced,PASS,"Ran script against empty CSV — exited 0, empty working-output.csv"
+T03,Constraint violation,Invalid severity value rejected and logged,"1 row flagged: EVENT-9999 severity='critical' not in allowed set {low, medium, high}",PASS,Synthetic row EVENT-9999 with severity=critical flagged during validation
